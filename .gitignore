@@ -31,3 +31,9 @@ CASOS.md
 BRIEF-STITCH.md
 CV-MEJORAS.md
 
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
