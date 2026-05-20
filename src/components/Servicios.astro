@@ -1,0 +1,27 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionLabel from './SectionLabel.astro';
+import { servicios } from '../data/servicios';
+---
+
+<section id="servicios" class="mb-20 md:mb-32 pt-10">
+	<SectionLabel label="// Servicios" />
+
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+		{
+			servicios.map(({ icon, title, description }) => (
+				<div class="bg-surface-2 border border-border hover:border-border-hover transition-colors duration-300 p-6 rounded flex flex-col gap-4">
+					<div class="w-12 h-12 rounded-md bg-background border border-border flex items-center justify-center text-accent">
+						<Icon name={icon} class="w-6 h-6" />
+					</div>
+					<h3 class="font-mono text-sm text-text-primary uppercase tracking-wide font-medium">
+						{title}
+					</h3>
+					<p class="font-sans text-base text-text-secondary leading-relaxed">
+						{description}
+					</p>
+				</div>
+			))
+		}
+	</div>
+</section>

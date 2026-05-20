@@ -1,0 +1,66 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionLabel from './SectionLabel.astro';
+import { proyectos } from '../data/proyectos';
+---
+
+<section id="proyectos" class="mb-20 md:mb-32 pt-10">
+	<SectionLabel label="// Proyectos" />
+
+	<div class="flex flex-col gap-4">
+		{
+			proyectos.map(
+				({ title, tag, description, bullets, stack, link, linkLabel }) => (
+					<article class="bg-surface-2 border border-border hover:border-border-hover transition-colors duration-300 p-6 rounded flex flex-col md:flex-row justify-between md:items-start gap-6 group">
+						<div class="flex-grow">
+							<div class="flex flex-wrap items-baseline gap-3 mb-2">
+								<h3 class="font-mono text-sm text-text-primary uppercase tracking-wide font-medium">
+									{title}
+								</h3>
+								{tag && (
+									<span class="font-mono text-xs text-text-muted">
+										{tag}
+									</span>
+								)}
+							</div>
+							<p class="font-sans text-base text-text-secondary mb-3 leading-relaxed">
+								{description}
+							</p>
+							{bullets && bullets.length > 0 && (
+								<ul class="font-sans text-base text-text-secondary mb-4 space-y-1.5 leading-relaxed">
+									{bullets.map((b) => (
+										<li class="flex gap-3 items-start">
+											<span class="text-accent flex-shrink-0 mt-1.5">·</span>
+											<span>{b}</span>
+										</li>
+									))}
+								</ul>
+							)}
+							<div class="flex flex-wrap gap-2 mt-4">
+								{stack.map((tech) => (
+									<span class="px-2 py-1 bg-background border border-border rounded text-text-secondary font-mono text-xs">
+										{tech}
+									</span>
+								))}
+							</div>
+						</div>
+						{link && (
+							<a
+								href={link}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-accent font-mono text-sm flex items-center gap-1 group-hover:underline w-fit md:w-auto whitespace-nowrap md:pt-1"
+							>
+								{linkLabel ?? 'Ver detalle'}
+								<Icon
+									name="lucide:arrow-right"
+									class="w-4 h-4 transition-transform group-hover:translate-x-1"
+								/>
+							</a>
+						)}
+					</article>
+				)
+			)
+		}
+	</div>
+</section>

@@ -1,0 +1,207 @@
+---
+import { Icon } from 'astro-icon/components';
+import { social } from '../data/social';
+---
+
+<nav
+	id="navbar"
+	class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border/0 transition-all duration-300"
+>
+	<div
+		class="flex justify-between items-center h-20 px-4 md:px-6 max-w-6xl mx-auto"
+	>
+		<a
+			href="#"
+			class="font-mono text-base md:text-lg font-bold tracking-tight text-text-primary uppercase flex items-center gap-3"
+		>
+			<span class="status-dot"></span>
+			Pedro Montañez
+		</a>
+
+		<div class="hidden md:flex items-center gap-8">
+			<div class="flex gap-6">
+				<a
+					href="#servicios"
+					class="text-text-secondary hover:text-accent transition-colors duration-200 font-mono text-sm"
+					>Servicios</a
+				>
+				<a
+					href="#proyectos"
+					class="text-text-secondary hover:text-accent transition-colors duration-200 font-mono text-sm"
+					>Proyectos</a
+				>
+				<a
+					href="#stack"
+					class="text-text-secondary hover:text-accent transition-colors duration-200 font-mono text-sm"
+					>Stack</a
+				>
+			</div>
+
+			<div class="flex items-center gap-4 border-l border-border pl-6">
+				<a
+					href={social.github}
+					aria-label="GitHub"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-text-secondary hover:text-accent transition-colors"
+				>
+					<Icon name="simple-icons:github" class="w-5 h-5" />
+				</a>
+				<a
+					href={social.linkedin}
+					aria-label="LinkedIn"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-text-secondary hover:text-accent transition-colors"
+				>
+					<Icon name="simple-icons:linkedin" class="w-5 h-5" />
+				</a>
+				<a
+					href={social.emailLink}
+					aria-label="Email"
+					class="text-text-secondary hover:text-accent transition-colors"
+				>
+					<Icon name="lucide:mail" class="w-5 h-5" />
+				</a>
+			</div>
+		</div>
+
+		<button
+			id="menu-toggle"
+			aria-label="Menu"
+			aria-expanded="false"
+			class="md:hidden text-text-primary p-2 z-[60]"
+		>
+			<Icon name="lucide:menu" class="w-6 h-6 menu-icon-open" />
+			<Icon name="lucide:x" class="w-6 h-6 menu-icon-close hidden" />
+		</button>
+	</div>
+</nav>
+
+<!-- Mobile Menu Panel (fuera del nav para evitar problemas de stacking) -->
+<div
+	id="mobile-menu"
+	class="hidden md:hidden fixed top-20 left-0 right-0 bottom-0 bg-background z-40 overflow-y-auto"
+>
+	<div class="flex flex-col gap-1 p-6 min-h-full">
+		<a
+			href="#servicios"
+			class="mobile-link text-text-primary hover:text-accent transition-colors py-5 font-mono text-lg border-b border-border"
+			>Servicios</a
+		>
+		<a
+			href="#proyectos"
+			class="mobile-link text-text-primary hover:text-accent transition-colors py-5 font-mono text-lg border-b border-border"
+			>Proyectos</a
+		>
+		<a
+			href="#stack"
+			class="mobile-link text-text-primary hover:text-accent transition-colors py-5 font-mono text-lg border-b border-border"
+			>Stack</a
+		>
+		<a
+			href="#contacto"
+			class="mobile-link text-text-primary hover:text-accent transition-colors py-5 font-mono text-lg border-b border-border"
+			>Contacto</a
+		>
+
+		<div class="flex items-center gap-8 pt-10">
+			<a
+				href={social.github}
+				aria-label="GitHub"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-text-secondary hover:text-accent transition-colors"
+			>
+				<Icon name="simple-icons:github" class="w-7 h-7" />
+			</a>
+			<a
+				href={social.linkedin}
+				aria-label="LinkedIn"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-text-secondary hover:text-accent transition-colors"
+			>
+				<Icon name="simple-icons:linkedin" class="w-7 h-7" />
+			</a>
+			<a
+				href={social.emailLink}
+				aria-label="Email"
+				class="text-text-secondary hover:text-accent transition-colors"
+			>
+				<Icon name="lucide:mail" class="w-7 h-7" />
+			</a>
+		</div>
+	</div>
+</div>
+
+<style>
+	.status-dot {
+		width: 8px;
+		height: 8px;
+		background-color: #00d084;
+		border-radius: 50%;
+		display: inline-block;
+		animation: pulse 2s infinite;
+	}
+
+	@keyframes pulse {
+		0% {
+			box-shadow: 0 0 0 0 rgba(0, 208, 132, 0.5);
+		}
+		70% {
+			box-shadow: 0 0 0 8px rgba(0, 208, 132, 0);
+		}
+		100% {
+			box-shadow: 0 0 0 0 rgba(0, 208, 132, 0);
+		}
+	}
+</style>
+
+<script>
+	const nav = document.getElementById('navbar');
+	const toggle = document.getElementById('menu-toggle');
+	const menu = document.getElementById('mobile-menu');
+	const iconOpen = document.querySelector('.menu-icon-open');
+	const iconClose = document.querySelector('.menu-icon-close');
+	const mobileLinks = document.querySelectorAll('.mobile-link');
+
+	function closeMenu() {
+		menu?.classList.add('hidden');
+		iconOpen?.classList.remove('hidden');
+		iconClose?.classList.add('hidden');
+		toggle?.setAttribute('aria-expanded', 'false');
+		document.body.style.overflow = '';
+	}
+
+	function openMenu() {
+		menu?.classList.remove('hidden');
+		iconOpen?.classList.add('hidden');
+		iconClose?.classList.remove('hidden');
+		toggle?.setAttribute('aria-expanded', 'true');
+		document.body.style.overflow = 'hidden';
+	}
+
+	toggle?.addEventListener('click', () => {
+		const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+		if (isOpen) closeMenu();
+		else openMenu();
+	});
+
+	mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
+
+	window.addEventListener('resize', () => {
+		if (window.innerWidth >= 768) closeMenu();
+	});
+
+	window.addEventListener('scroll', () => {
+		if (!nav) return;
+		if (window.scrollY > 20) {
+			nav.classList.add('border-border');
+			nav.classList.remove('border-border/0');
+		} else {
+			nav.classList.remove('border-border');
+			nav.classList.add('border-border/0');
+		}
+	});
+</script>

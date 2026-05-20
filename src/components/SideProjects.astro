@@ -1,0 +1,52 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionLabel from './SectionLabel.astro';
+import { sideProjects } from '../data/sideProjects';
+---
+
+<section id="side-projects" class="mb-20 md:mb-32 pt-10">
+	<SectionLabel label="// Side Projects · Exploración técnica" />
+
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+		{
+			sideProjects.map(({ title, description, stack, link }) => (
+				<a
+					href={link ?? '#'}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="bg-surface-2 border border-border hover:border-accent transition-colors duration-300 p-5 rounded flex flex-col gap-3 group"
+				>
+					<div class="flex justify-between items-start gap-4">
+						<h3 class="font-mono text-sm text-text-primary uppercase tracking-wide font-medium">
+							{title}
+						</h3>
+						<Icon
+							name="lucide:arrow-up-right"
+							class="w-4 h-4 text-text-muted group-hover:text-accent transition-colors flex-shrink-0"
+						/>
+					</div>
+					<p class="font-sans text-sm text-text-secondary leading-relaxed flex-grow">
+						{description}
+					</p>
+					<div class="flex flex-wrap gap-2 mt-1">
+						{stack.map((tech) => (
+							<span class="px-2 py-0.5 bg-background border border-border rounded text-text-muted font-mono text-xs">
+								{tech}
+							</span>
+						))}
+					</div>
+				</a>
+			))
+		}
+	</div>
+
+	<p class="font-mono text-sm text-text-muted text-center mt-8">
+		Más proyectos en mi
+		<a
+			href="https://github.com/montanez50"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="text-accent hover:underline">GitHub →</a
+		>
+	</p>
+</section>

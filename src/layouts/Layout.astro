@@ -1,0 +1,63 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Pedro Montañez · Ingeniero de Sistemas',
+	description = 'Ingeniero de Sistemas Full Stack. Construyo sistemas digitales que devuelven tiempo a empresas reales. Especializado en automatización con n8n, EvolutionAPI, y desarrollo full stack con React, Laravel y Node.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={Astro.url} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body
+		class="bg-background text-text-primary font-sans antialiased min-h-screen flex flex-col"
+	>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	::selection {
+		background-color: #00d084;
+		color: #0a0a0a;
+	}
+
+	html {
+		scrollbar-color: #262626 #0a0a0a;
+		scrollbar-width: thin;
+	}
+
+	/* Fix: nav fijo oculta el titulo cuando se clickea un anchor link */
+	section[id],
+	footer[id] {
+		scroll-margin-top: 6rem;
+	}
+</style>

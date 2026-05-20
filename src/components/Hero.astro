@@ -1,0 +1,56 @@
+---
+import { Icon } from 'astro-icon/components';
+import Terminal from './Terminal.astro';
+---
+
+<section
+	class="mb-20 md:mb-32 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:gap-12 items-center"
+>
+	<div class="flex flex-col gap-4 md:gap-6 max-w-2xl">
+		<h1
+			class="font-mono text-4xl md:text-6xl font-bold tracking-tight text-text-primary leading-[1.05]"
+		>
+			Ingeniero de Sistemas
+		</h1>
+		<h2
+			class="font-mono text-2xl md:text-4xl font-semibold text-accent tracking-tight"
+		>
+			Full Stack & Automatización
+		</h2>
+		<p
+			class="font-sans text-base md:text-lg text-text-secondary mt-4 max-w-2xl leading-relaxed"
+		>
+			Construyo sistemas digitales que devuelven tiempo a empresas reales.
+			Especializado en automatización con n8n, EvolutionAPI, y desarrollo full
+			stack con React, Laravel y Node.
+		</p>
+		<div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mt-6">
+			<a
+				href="#contacto"
+				class="bg-accent hover:bg-accent-bright text-background px-6 py-3 rounded font-mono text-sm font-medium flex items-center justify-center gap-2 transition-colors w-full sm:w-auto"
+			>
+				Conversemos
+				<Icon name="lucide:arrow-right" class="w-4 h-4" />
+			</a>
+			<a
+				href="#proyectos"
+				class="border border-border hover:border-accent hover:text-accent text-text-primary px-6 py-3 rounded font-mono text-sm font-medium transition-all text-center w-full sm:w-auto"
+			>
+				Ver proyectos
+			</a>
+		</div>
+	</div>
+
+	<div class="hidden md:flex justify-end">
+		<div class="relative">
+			<div
+				class="absolute -inset-4 rounded-2xl bg-accent/10 blur-3xl"
+				aria-hidden="true"
+			>
+			</div>
+			<div class="relative">
+				<Terminal />
+			</div>
+		</div>
+	</div>
+</section>
